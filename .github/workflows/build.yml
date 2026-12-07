@@ -23,6 +23,7 @@ jobs:
           - arch: armhf
             image: debian:bullseye
             platform: linux/arm/v7
+            debian_archive: 1
           - arch: amd64
             image: ubuntu:26.04
             platform: linux/amd64
@@ -36,6 +37,7 @@ jobs:
         run: |
           mkdir -p out
           docker run --rm --platform "${{ matrix.platform }}" \
+            -e DEBIAN_ARCHIVE="${{ matrix.debian_archive || 0 }}" \
             -v "$PWD/build.sh:/build.sh:ro" -v "$PWD/out:/out" \
             "${{ matrix.image }}" sh /build.sh
       - uses: actions/upload-artifact@v4

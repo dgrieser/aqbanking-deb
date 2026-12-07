@@ -16,6 +16,16 @@ WORK=$(mktemp -d)
 STAGE=$WORK/stage
 
 export DEBIAN_FRONTEND=noninteractive
+# Releases past their support, such as bullseye, are only on archive.debian.org.
+if [ "${DEBIAN_ARCHIVE:-0}" = 1 ]; then
+	CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
+	rm -f /etc/apt/sources.list.d/*
+	cat >/etc/apt/sources.list <<SOURCES
+deb [check-valid-until=no] http://archive.debian.org/debian $CODENAME main
+deb [check-valid-until=no] http://archive.debian.org/debian $CODENAME-updates main
+deb [check-valid-until=no] http://archive.debian.org/debian-security $CODENAME-security main
+SOURCES
+fi
 apt-get update
 apt-get install -y --no-install-recommends ca-certificates curl build-essential \
 	pkg-config gettext libgcrypt20-dev libgnutls28-dev libgmp-dev libxml2-dev \

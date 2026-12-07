@@ -38,7 +38,8 @@ docker run --rm -v "$PWD/build.sh:/build.sh:ro" -v "$PWD/out:/out" ubuntu:26.04 
 ```
 
 For another architecture, add `--platform linux/arm/v7` (QEMU must be
-registered with binfmt). The workflow builds both packages on every push and
+registered with binfmt); for a Debian release that moved to archive.debian.org,
+such as bullseye, add `-e DEBIAN_ARCHIVE=1`. The workflow builds both packages on every push and
 publishes them as a release for tags `v*`.
 
 To update, change the versions, download ids and SHA-256 sums at the top of
